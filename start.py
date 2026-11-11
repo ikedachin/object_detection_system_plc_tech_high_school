@@ -10,7 +10,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DJANGO_DIR = PROJECT_ROOT / "yolo_system"
-DEFAULT_URL = "http://127.0.0.1:8000/"
+DEFAULT_URL = "http:/0.0.0.0:8000/"
 
 
 def python_command():
@@ -36,7 +36,7 @@ def terminate_process(process):
 
 def main():
     parser = argparse.ArgumentParser(description="Start YOLO System services.")
-    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", default="8000")
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--browser-delay", type=float, default=3.0)
