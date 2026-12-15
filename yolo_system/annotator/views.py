@@ -528,7 +528,7 @@ def update_label(request, label_id):
         
         # 名前が変更されている場合のみ重複チェック
         if name != label.name:
-            existing_label = Label.objects.filter(name=name).first()
+            existing_label = Label.objects.filter(project_id=label.project_id, name=name).first()
             if existing_label:
                 print(f"重複チェック: ラベル名 '{name}' は既に存在します (ID: {existing_label.id})")
                 return JsonResponse({'status': 'error', 'message': 'このラベル名は既に存在します'})

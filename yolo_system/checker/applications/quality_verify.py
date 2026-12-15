@@ -36,7 +36,8 @@ def get_results_sum_multiple(result_dict):
         if not isinstance(value, int):
             raise ValueError(f"Value for key '{key}' is not an integer: {value}")
         else:
-            dice_eyes = int(key.split('-')[1])
+            separator = '_' if key.startswith('dice_') else '-'
+            dice_eyes = int(key.split(separator)[1])
             sum_result += dice_eyes * int(value)
             multiple_results *= int(dice_eyes) ** int(value)
     return sum_result, multiple_results
